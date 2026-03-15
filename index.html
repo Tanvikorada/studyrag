@@ -14,37 +14,28 @@
   --green:#166534;--green-bg:#dcfce7;--green-border:#86efac;
   --amber:#92400e;--amber-bg:#fef3c7;--amber-border:#fcd34d;
   --red:#991b1b;--red-bg:#fee2e2;--red-border:#fca5a5;
-  --purple:#5b21b6;--purple-bg:#ede9fe;
   --border:rgba(15,14,12,0.1);--border2:rgba(15,14,12,0.18);
   --r:10px;--rl:16px;--rxl:22px;
   --shadow:0 1px 3px rgba(0,0,0,0.06);
   --shadow-md:0 4px 20px rgba(0,0,0,0.09);
 }
 body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;font-size:14px;line-height:1.6}
-
-/* ── GATE ── */
-.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem;background:var(--paper)}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem}
 .gate-box{background:var(--paper);border:1px solid var(--border2);border-radius:var(--rxl);padding:2.5rem 2rem;width:100%;max-width:420px;box-shadow:var(--shadow-md)}
-.gate-logo{font-family:'Instrument Serif',serif;font-size:26px;margin-bottom:.3rem;color:var(--ink)}
+.gate-logo{font-family:'Instrument Serif',serif;font-size:26px;margin-bottom:.3rem}
 .gate-tagline{font-size:13px;color:var(--ink2);margin-bottom:2rem;line-height:1.6}
 .gate-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.5rem}
 .gate-opt{padding:14px 12px;border:1.5px solid var(--border2);border-radius:var(--rl);cursor:pointer;text-align:center;transition:all .15s;background:var(--paper2)}
-.gate-opt:hover{border-color:var(--accent);background:var(--accent-light)}
-.gate-opt.selected{border-color:var(--accent);background:var(--accent-light)}
+.gate-opt:hover,.gate-opt.selected{border-color:var(--accent);background:var(--accent-light)}
 .gate-opt-icon{font-size:22px;margin-bottom:5px}
 .gate-opt-title{font-size:13px;font-weight:600;color:var(--ink)}
 .gate-opt-sub{font-size:11px;color:var(--ink2);margin-top:2px;line-height:1.4}
-.gate-form{margin-top:.5rem}
 .gate-label{font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:5px;display:block;text-transform:uppercase;letter-spacing:.04em}
 .gate-input{width:100%;padding:11px 14px;font-size:14px;font-family:inherit;background:var(--paper2);border:1px solid var(--border2);border-radius:var(--r);outline:none;color:var(--ink);margin-bottom:10px;transition:border-color .15s}
 .gate-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,0.1)}
 .gate-pin{text-align:center;letter-spacing:.2em;font-weight:600;font-size:18px}
 .gate-err{font-size:12px;color:var(--red);min-height:18px;margin-bottom:6px}
 .gate-hint{font-size:11px;color:var(--ink3);margin-top:.8rem;line-height:1.6;text-align:center}
-.gate-divider{display:flex;align-items:center;gap:10px;margin:1.2rem 0;color:var(--ink3);font-size:12px}
-.gate-divider::before,.gate-divider::after{content:'';flex:1;height:1px;background:var(--border)}
-
-/* ── TOPBAR ── */
 .app{display:none;min-height:100vh;flex-direction:column}
 .topbar{background:var(--paper);border-bottom:1px solid var(--border);padding:0 1.5rem;display:flex;align-items:center;gap:1rem;height:54px;position:sticky;top:0;z-index:100}
 .tb-logo{font-family:'Instrument Serif',serif;font-size:17px;color:var(--ink);display:flex;align-items:center;gap:7px;flex-shrink:0}
@@ -57,50 +48,34 @@ body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);m
 .usage-pill.owned{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}
 .usage-pill.limited{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-border)}
 .usage-pill.exhausted{background:var(--red-bg);color:var(--red);border-color:var(--red-border)}
-
-/* ── MAIN ── */
 .main{max-width:960px;margin:0 auto;padding:1.5rem;flex:1}
 .panel{display:none}.panel.active{display:block;animation:fadeUp .2s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-
-/* ── FORM ── */
 input,select,textarea{font-family:inherit;font-size:13px;color:var(--ink);background:var(--paper);border:1px solid var(--border2);border-radius:var(--r);padding:9px 12px;outline:none;transition:border-color .15s,box-shadow .15s}
 input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,0.1)}
 textarea{resize:vertical}select{cursor:pointer}
 .btn{padding:9px 18px;font-size:13px;font-weight:500;border:1px solid var(--border2);border-radius:var(--r);background:var(--paper2);color:var(--ink);cursor:pointer;font-family:inherit;transition:all .15s;box-shadow:var(--shadow)}
 .btn:hover{background:var(--paper3);transform:translateY(-1px);box-shadow:var(--shadow-md)}
 .btn:active{transform:translateY(0)}
-.btn.primary{background:var(--ink);color:var(--paper);border-color:transparent}
-.btn.primary:hover{opacity:.88}
-.btn.accent{background:var(--accent);color:#fff;border-color:transparent}
-.btn.accent:hover{opacity:.9}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:transparent}.btn.primary:hover{opacity:.88}
+.btn.accent{background:var(--accent);color:#fff;border-color:transparent}.btn.accent:hover{opacity:.9}
 .btn.sm{padding:5px 12px;font-size:12px}
-.btn.danger{color:var(--red)}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-
-/* ── LAYOUT ── */
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .divider{border:none;border-top:1px solid var(--border);margin:16px 0}
 .sec-label{font-size:11px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
-.card{background:var(--paper);border:1px solid var(--border);border-radius:var(--rl);padding:16px 18px;margin-bottom:10px;box-shadow:var(--shadow);transition:border-color .15s}
-.card:hover{border-color:var(--border2)}
-
-/* ── HOME STATS ── */
+.card{background:var(--paper);border:1px solid var(--border);border-radius:var(--rl);padding:16px 18px;margin-bottom:10px;box-shadow:var(--shadow)}
 .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.2rem}
 @media(max-width:480px){.stats-row{grid-template-columns:repeat(2,1fr)}}
 .stat{background:var(--paper);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
 .stat-val{font-size:26px;font-weight:600;font-family:'Instrument Serif',serif}
 .stat-label{font-size:12px;color:var(--ink3);margin-top:2px}
-
-/* ── QUICK ACTIONS ── */
 .quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:1.2rem}
 .quick-btn{padding:14px;border:1px solid var(--border);border-radius:var(--r);background:var(--paper);cursor:pointer;text-align:left;font-family:inherit;transition:all .15s;box-shadow:var(--shadow)}
 .quick-btn:hover{border-color:var(--accent);background:var(--accent-light);transform:translateY(-2px);box-shadow:var(--shadow-md)}
 .qb-icon{font-size:20px;margin-bottom:4px}
 .qb-title{font-size:13px;font-weight:600;color:var(--ink)}
 .qb-sub{font-size:11px;color:var(--ink3);margin-top:2px}
-
-/* ── NOTES ── */
 .notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px}
 .note-card{background:var(--paper);border:1px solid var(--border);border-radius:var(--rl);padding:14px;box-shadow:var(--shadow);cursor:pointer;transition:all .15s;position:relative}
 .note-card:hover{border-color:var(--accent);box-shadow:var(--shadow-md);transform:translateY(-2px)}
@@ -113,8 +88,6 @@ textarea{resize:vertical}select{cursor:pointer}
 .nt-image{background:var(--green-bg);color:var(--green)}
 .note-del{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--paper3);border:none;cursor:pointer;font-size:11px;display:none;align-items:center;justify-content:center;color:var(--ink2)}
 .note-card:hover .note-del{display:flex}
-
-/* ── UPLOAD ── */
 .upload-zone{border:2px dashed var(--border2);border-radius:var(--rl);padding:2.5rem;text-align:center;cursor:pointer;transition:all .15s;background:var(--paper2)}
 .upload-zone:hover,.upload-zone.drag{border-color:var(--accent);background:var(--accent-light)}
 .upload-icon{font-size:30px;margin-bottom:8px}
@@ -122,8 +95,6 @@ textarea{resize:vertical}select{cursor:pointer}
 .upload-sub{font-size:12px;color:var(--ink2)}
 .progress-wrap{background:var(--paper2);border-radius:4px;height:5px;margin-top:6px}
 .progress-fill{height:5px;background:var(--accent);border-radius:4px;transition:width .4s}
-
-/* ── CHAT ── */
 .chat-wrap{background:var(--paper2);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;box-shadow:var(--shadow-md)}
 .chat-header{padding:11px 16px;border-bottom:1px solid var(--border);background:var(--paper);display:flex;align-items:center;gap:8px}
 .chat-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex-shrink:0}
@@ -145,19 +116,14 @@ textarea{resize:vertical}select{cursor:pointer}
 @keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
 .chat-footer{padding:10px 14px;border-top:1px solid var(--border);background:var(--paper);display:flex;gap:8px;align-items:flex-end}
 .chat-footer textarea{flex:1;min-height:38px;max-height:110px;background:var(--paper2)}
-
-/* ── RESULTS ── */
 .result-card{background:var(--paper);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:8px;box-shadow:var(--shadow)}
 .result-card h4{font-size:14px;font-weight:600;margin-bottom:6px}
 .result-card p{font-size:13px;color:var(--ink2);line-height:1.75;white-space:pre-wrap}
 .q-num{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:11px;font-weight:600;text-align:center;line-height:22px;margin-right:6px;flex-shrink:0}
 .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:580px){.compare-grid{grid-template-columns:1fr}}
-
-/* ── LIMIT BAR ── */
-.limit-bar{background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:var(--r);padding:9px 13px;font-size:12px;color:var(--amber);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.limit-bar{background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:var(--r);padding:9px 13px;font-size:12px;color:var(--amber);margin-bottom:12px}
 .exhausted-bar{background:var(--red-bg);border:1px solid var(--red-border);border-radius:var(--r);padding:10px 13px;font-size:13px;color:var(--red);margin-bottom:12px;text-align:center}
-
 .empty{color:var(--ink3);font-size:13px;text-align:center;padding:3rem 1rem}
 .empty-icon{font-size:36px;margin-bottom:8px}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:12px;padding:8px 18px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9999;white-space:nowrap;box-shadow:var(--shadow-md)}
@@ -168,12 +134,11 @@ textarea{resize:vertical}select{cursor:pointer}
 </head>
 <body>
 
-<!-- ═══ ACCESS GATE ═══ -->
+<!-- GATE -->
 <div class="gate" id="gate">
   <div class="gate-box">
     <div class="gate-logo">StudyRAG</div>
     <div class="gate-tagline">AI study assistant that answers from <em>your own notes</em>.<br>Built for SRMIST students.</div>
-
     <div class="gate-options">
       <div class="gate-opt selected" id="opt-pin" onclick="selectMode('pin')">
         <div class="gate-opt-icon">🔑</div>
@@ -183,32 +148,28 @@ textarea{resize:vertical}select{cursor:pointer}
       <div class="gate-opt" id="opt-own" onclick="selectMode('own')">
         <div class="gate-opt-icon">⚡</div>
         <div class="gate-opt-title">Use my own key</div>
-        <div class="gate-opt-sub">Unlimited queries · free at Anthropic</div>
+        <div class="gate-opt-sub">Unlimited · free at Anthropic</div>
       </div>
     </div>
-
-    <!-- PIN form -->
-    <div id="form-pin" class="gate-form">
+    <div id="form-pin">
       <label class="gate-label">Access PIN</label>
       <input class="gate-input gate-pin" type="password" id="pin-input" placeholder="••••" maxlength="6" onkeydown="if(event.key==='Enter')unlock()">
       <div class="gate-err" id="gate-err"></div>
       <button class="btn primary" style="width:100%;font-size:14px;padding:11px" onclick="unlock()">Enter StudyRAG</button>
-      <div class="gate-hint">Ask your friend Tanvi for the PIN.</div>
-      <div class="limit-note" style="display:inline-block;background:var(--amber-bg);color:var(--amber);font-size:11px;padding:4px 12px;border-radius:20px;margin-top:.8rem">5 AI queries per device per day</div>
+      <div class="gate-hint">Ask Tanvi for the PIN.</div>
+      <div style="display:inline-block;background:var(--amber-bg);color:var(--amber);font-size:11px;padding:4px 12px;border-radius:20px;margin-top:.8rem">5 AI queries per device per day</div>
     </div>
-
-    <!-- Own key form -->
-    <div id="form-own" class="gate-form" style="display:none">
+    <div id="form-own" style="display:none">
       <label class="gate-label">Your Anthropic API key</label>
       <input class="gate-input" type="password" id="own-key-input" placeholder="sk-ant-..." onkeydown="if(event.key==='Enter')unlockOwn()">
       <div class="gate-err" id="own-err"></div>
       <button class="btn accent" style="width:100%;font-size:14px;padding:11px" onclick="unlockOwn()">Enter StudyRAG</button>
-      <div class="gate-hint">Get a free key at <a href="https://console.anthropic.com" target="_blank" style="color:var(--accent)">console.anthropic.com</a><br>Your key stays in your browser only.</div>
+      <div class="gate-hint">Get a free key at <a href="https://console.anthropic.com" target="_blank" style="color:var(--accent)">console.anthropic.com</a><br>Stays in your browser only.</div>
     </div>
   </div>
 </div>
 
-<!-- ═══ APP ═══ -->
+<!-- APP -->
 <div class="app" id="app">
   <div class="topbar">
     <div class="tb-logo"><div class="tb-icon">S</div>StudyRAG</div>
@@ -223,7 +184,6 @@ textarea{resize:vertical}select{cursor:pointer}
     <div class="usage-pill" id="usage-pill">— queries</div>
     <button class="btn sm" onclick="signOut()" style="flex-shrink:0">Exit</button>
   </div>
-
   <div class="main">
 
     <!-- HOME -->
@@ -313,21 +273,15 @@ textarea{resize:vertical}select{cursor:pointer}
         <div class="row">
           <select id="exam-filter" style="flex:1;min-width:150px"><option value="">All notes</option></select>
           <select id="exam-type" style="min-width:140px">
-            <option value="mixed">Mixed</option>
-            <option value="mcq">MCQ only</option>
-            <option value="short">Short answer</option>
-            <option value="long">Long answer</option>
+            <option value="mixed">Mixed</option><option value="mcq">MCQ only</option>
+            <option value="short">Short answer</option><option value="long">Long answer</option>
             <option value="truefalse">True / False</option>
           </select>
           <select id="exam-count" style="min-width:105px">
-            <option value="5">5 questions</option>
-            <option value="10" selected>10 questions</option>
-            <option value="15">15 questions</option>
+            <option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="15">15 questions</option>
           </select>
           <select id="exam-diff" style="min-width:105px">
-            <option value="easy">Easy</option>
-            <option value="medium" selected>Medium</option>
-            <option value="hard">Hard</option>
+            <option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option>
           </select>
         </div>
         <button class="btn accent" id="gen-btn" onclick="generateExam()" style="width:100%">Generate questions</button>
@@ -347,10 +301,8 @@ textarea{resize:vertical}select{cursor:pointer}
           <input type="text" id="sum-topic" placeholder="Topic (e.g. Process Scheduling, Newton's Laws...)" style="flex:1;min-width:180px">
           <select id="sum-filter" style="min-width:150px"><option value="">All notes</option></select>
           <select id="sum-style" style="min-width:125px">
-            <option value="concise">Concise</option>
-            <option value="detailed">Detailed</option>
-            <option value="bullets">Bullet points</option>
-            <option value="eli5">Simple (ELI5)</option>
+            <option value="concise">Concise</option><option value="detailed">Detailed</option>
+            <option value="bullets">Bullet points</option><option value="eli5">Simple (ELI5)</option>
           </select>
         </div>
         <button class="btn accent" id="sum-btn" onclick="summarize()" style="width:100%">Summarize</button>
@@ -379,119 +331,83 @@ textarea{resize:vertical}select{cursor:pointer}
 
   </div>
 </div>
-
 <div id="toast"></div>
 
 <script>
-// ═══════════════════════════════════════════════
-//  CONFIG — fill these in before deploying
-// ═══════════════════════════════════════════════
-const OWNER_KEY    = 'YOUR_ANTHROPIC_API_KEY_HERE';  // your sk-ant-... key
-const ACCESS_PIN   = '9606';                          // PIN your friends enter
-const DAILY_LIMIT  = 5;                               // free queries per device/day
-// ═══════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════
+//  CONFIG — fill these 3 values before deploying
+// ═══════════════════════════════════════════════════════
+const OWNER_KEY   = 'YOUR_ANTHROPIC_API_KEY_HERE'; // your sk-ant-... key
+const ACCESS_PIN  = '9606';                         // PIN for friends
+const DAILY_LIMIT = 5;                              // free queries/device/day
 
-let notes = [];
-let chatHistory = [];
-let currentFilter = '';
-let sessionKey = '';       // actual key used this session
-let isPinMode = false;     // true = using shared key, false = own key
+// Your Cloudflare Worker URL — deploy worker.js first, paste URL here
+// Format: https://your-worker-name.your-name.workers.dev
+const PROXY_URL   = 'YOUR_CLOUDFLARE_WORKER_URL_HERE';
+// ═══════════════════════════════════════════════════════
 
-// ── UTILS ──
+let notes=[], chatHistory=[], currentFilter='', sessionKey='', isPinMode=false;
+
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
 function today(){return new Date().toISOString().slice(0,10);}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.opacity='1';setTimeout(()=>t.style.opacity='0',2100);}
 
-// ── RATE LIMIT (localStorage, per-device) ──
-function getUsageKey(){return 'sr_usage_'+today();}
-function getUsed(){return parseInt(localStorage.getItem(getUsageKey())||'0');}
-function incrementUsed(){localStorage.setItem(getUsageKey(),getUsed()+1);}
-function canQuery(){
-  if(!isPinMode)return true;           // own key = unlimited
-  return getUsed() < DAILY_LIMIT;
-}
-function remaining(){
-  if(!isPinMode)return '∞';
-  return Math.max(0, DAILY_LIMIT - getUsed());
-}
+// ── RATE LIMIT ──
+function getUsed(){return parseInt(localStorage.getItem('sr_usage_'+today())||'0');}
+function incrementUsed(){localStorage.setItem('sr_usage_'+today(),getUsed()+1);}
+function canQuery(){return !isPinMode||getUsed()<DAILY_LIMIT;}
+function remaining(){return isPinMode?Math.max(0,DAILY_LIMIT-getUsed()):'∞';}
 function updateUsagePill(){
-  const pill = document.getElementById('usage-pill');
-  if(!isPinMode){
-    pill.textContent='∞ queries';
-    pill.className='usage-pill owned';
-  } else {
-    const r = remaining();
-    pill.textContent = r + ' queries left today';
-    pill.className = 'usage-pill ' + (r > 2 ? 'limited' : r > 0 ? 'limited' : 'exhausted');
-  }
+  const p=document.getElementById('usage-pill');
+  if(!isPinMode){p.textContent='∞ queries';p.className='usage-pill owned';return;}
+  const r=remaining();
+  p.textContent=r+' queries left today';
+  p.className='usage-pill '+(r>2?'limited':r>0?'limited':'exhausted');
 }
-function limitBarHTML(panelId){
-  if(!isPinMode) return '';
-  const r = remaining();
-  if(r <= 0) return `<div class="exhausted-bar">You've used all ${DAILY_LIMIT} free queries for today. Come back tomorrow, or switch to your own API key.</div>`;
-  if(r <= 2) return `<div class="limit-bar">⚠ Only ${r} free ${r===1?'query':'queries'} left today.</div>`;
-  return '';
+function limitBarHTML(){
+  if(!isPinMode)return '';
+  const r=remaining();
+  if(r<=0)return`<div class="exhausted-bar">You've used all ${DAILY_LIMIT} free queries today. Come back tomorrow, or switch to your own API key.</div>`;
+  if(r<=2)return`<div class="limit-bar">⚠ Only ${r} free ${r===1?'query':'queries'} left today.</div>`;
+  return'';
 }
 
 // ── GATE ──
-function selectMode(mode){
-  document.getElementById('opt-pin').classList.toggle('selected', mode==='pin');
-  document.getElementById('opt-own').classList.toggle('selected', mode==='own');
-  document.getElementById('form-pin').style.display = mode==='pin' ? '' : 'none';
-  document.getElementById('form-own').style.display = mode==='own' ? '' : 'none';
-  document.getElementById('gate-err').textContent = '';
-  document.getElementById('own-err').textContent = '';
+function selectMode(m){
+  document.getElementById('opt-pin').classList.toggle('selected',m==='pin');
+  document.getElementById('opt-own').classList.toggle('selected',m==='own');
+  document.getElementById('form-pin').style.display=m==='pin'?'':'none';
+  document.getElementById('form-own').style.display=m==='own'?'':'none';
+  document.getElementById('gate-err').textContent='';
+  document.getElementById('own-err').textContent='';
 }
-
 function unlock(){
-  const pin = document.getElementById('pin-input').value.trim();
-  if(pin !== ACCESS_PIN){
-    document.getElementById('gate-err').textContent = 'Wrong PIN. Ask Tanvi for the code.';
-    document.getElementById('pin-input').value = '';
-    return;
-  }
-  isPinMode = true;
-  sessionKey = OWNER_KEY;
-  startApp();
+  const pin=document.getElementById('pin-input').value.trim();
+  if(pin!==ACCESS_PIN){document.getElementById('gate-err').textContent='Wrong PIN. Ask Tanvi for the code.';document.getElementById('pin-input').value='';return;}
+  isPinMode=true;sessionKey=OWNER_KEY;startApp();
 }
-
 function unlockOwn(){
-  const k = document.getElementById('own-key-input').value.trim();
-  if(!k.startsWith('sk-')){
-    document.getElementById('own-err').textContent = 'Please enter a valid Anthropic key (starts with sk-ant-...)';
-    return;
-  }
-  isPinMode = false;
-  sessionKey = k;
-  localStorage.setItem('sr_own_key', k);
-  startApp();
+  const k=document.getElementById('own-key-input').value.trim();
+  if(!k.startsWith('sk-')){document.getElementById('own-err').textContent='Enter a valid Anthropic key (starts with sk-ant-...)';return;}
+  isPinMode=false;sessionKey=k;localStorage.setItem('sr_own_key',k);startApp();
 }
-
-// ── APP START ──
 function startApp(){
   loadNotes();
-  document.getElementById('gate').style.display = 'none';
-  document.getElementById('app').style.display = 'flex';
-  updateUsagePill();
-  renderHome();
-  updateSelects();
+  document.getElementById('gate').style.display='none';
+  document.getElementById('app').style.display='flex';
+  updateUsagePill();renderHome();updateSelects();
 }
-
 function signOut(){
-  sessionKey = '';
-  isPinMode = false;
-  chatHistory = [];
-  document.getElementById('app').style.display = 'none';
-  document.getElementById('gate').style.display = 'flex';
-  document.getElementById('pin-input').value = '';
-  document.getElementById('own-key-input').value = '';
+  sessionKey='';isPinMode=false;chatHistory=[];
+  document.getElementById('app').style.display='none';
+  document.getElementById('gate').style.display='flex';
+  document.getElementById('pin-input').value='';
+  document.getElementById('own-key-input').value='';
 }
 
 // ── DATA ──
-function loadNotes(){
-  try{notes=JSON.parse(localStorage.getItem('sr_notes')||'[]');}catch(e){notes=[];}
-}
+function loadNotes(){try{notes=JSON.parse(localStorage.getItem('sr_notes')||'[]');}catch(e){notes=[];}}
 function saveNotes(){localStorage.setItem('sr_notes',JSON.stringify(notes));}
 
 // ── TABS ──
@@ -504,41 +420,31 @@ function sw(name){
   if(name==='home')renderHome();
   if(name==='notes')renderNotes();
   if(name==='ask'){updateSelects();renderChat();}
-  if(name==='exam'||name==='summarize'||name==='compare')updateSelects();
-  // update limit bars
-  ['ask','exam','sum','cmp'].forEach(p=>{
-    const el=document.getElementById(p+'-limit-bar');
-    if(el)el.innerHTML=limitBarHTML(p);
-  });
+  if(['exam','summarize','compare'].includes(name))updateSelects();
+  ['ask','exam','sum','cmp'].forEach(p=>{const el=document.getElementById(p+'-limit-bar');if(el)el.innerHTML=limitBarHTML();});
 }
-
 function updateSelects(){
   const opts=`<option value="">All notes</option>`+notes.map(n=>`<option value="${n.id}">${esc(n.title)}</option>`).join('');
-  ['ask-filter','exam-filter','sum-filter','cmp-filter'].forEach(id=>{
-    const el=document.getElementById(id);if(el)el.innerHTML=opts;
-  });
+  ['ask-filter','exam-filter','sum-filter','cmp-filter'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=opts;});
   if(currentFilter){const el=document.getElementById('ask-filter');if(el)el.value=currentFilter;}
   updateCtx();
 }
-
 function updateCtx(){
   currentFilter=document.getElementById('ask-filter')?.value||'';
   const name=currentFilter?notes.find(n=>n.id===currentFilter)?.title||'Selected':'All '+notes.length+' notes';
   const lbl=document.getElementById('ask-ctx-label');if(lbl)lbl.textContent='Using: '+name;
   const cl=document.getElementById('chat-note-label');if(cl)cl.textContent=name;
 }
-
 function getCtxNotes(fid){return fid?notes.filter(n=>n.id===fid):notes;}
 function buildContext(fid){
   const cn=getCtxNotes(fid||currentFilter);
-  if(!cn.length)return 'No notes uploaded yet.';
+  if(!cn.length)return'No notes uploaded yet.';
   return cn.map(n=>`=== ${n.title}${n.subject?' ('+n.subject+')':''} [${n.type}] ===\n${n.content}`).join('\n\n');
 }
 
 // ── HOME ──
 function renderHome(){
-  const pdfs=notes.filter(n=>n.type==='pdf').length;
-  const imgs=notes.filter(n=>n.type==='image').length;
+  const pdfs=notes.filter(n=>n.type==='pdf').length,imgs=notes.filter(n=>n.type==='image').length;
   const chars=notes.reduce((a,n)=>a+(n.content?.length||0),0);
   document.getElementById('home-stats').innerHTML=`
     <div class="stat"><div class="stat-val">${notes.length}</div><div class="stat-label">Total notes</div></div>
@@ -553,24 +459,22 @@ function renderHome(){
 // ── NOTES ──
 function renderNotes(){
   document.getElementById('notes-count').textContent=notes.length+' note'+(notes.length!==1?'s':'');
-  const ng=document.getElementById('notes-grid');
-  ng.innerHTML=notes.length?notes.map(n=>noteCardHTML(n)).join('')
+  document.getElementById('notes-grid').innerHTML=notes.length
+    ?notes.map(n=>noteCardHTML(n)).join('')
     :'<div class="empty" style="grid-column:1/-1"><div class="empty-icon">📭</div>No notes yet.</div>';
 }
-
 function noteCardHTML(n){
   const tc={pdf:'nt-pdf',text:'nt-text',image:'nt-image'}[n.type]||'nt-text';
   const tl={pdf:'PDF',text:'Text',image:'Image'}[n.type]||'Note';
   const prev=(n.content||'').slice(0,90).replace(/\n/g,' ');
   const date=new Date(n.createdAt).toLocaleDateString([],{month:'short',day:'numeric'});
-  return `<div class="note-card" onclick="selectNote('${n.id}')">
+  return`<div class="note-card" onclick="selectNote('${n.id}')">
     <button class="note-del" onclick="event.stopPropagation();delNote('${n.id}')">✕</button>
     <div class="note-title">${esc(n.title)}</div>
     <div class="note-meta"><span class="note-type ${tc}">${tl}</span>${n.subject?`<span>${esc(n.subject)}</span>`:''}<span style="margin-left:auto">${date}</span></div>
     <div class="note-preview">${esc(prev)}${prev.length>=90?'...':''}</div>
   </div>`;
 }
-
 function selectNote(id){sw('ask');const el=document.getElementById('ask-filter');if(el){el.value=id;updateCtx();}}
 function delNote(id){if(!confirm('Delete note?'))return;notes=notes.filter(n=>n.id!==id);saveNotes();renderNotes();renderHome();updateSelects();toast('Note deleted');}
 
@@ -583,21 +487,14 @@ function handleFile(e){const f=e.target.files[0];if(f)processFile(f);e.target.va
 async function processFile(file){
   const allowed=['application/pdf','image/png','image/jpeg','image/jpg'];
   if(!allowed.includes(file.type)){toast('Only PDF, PNG, JPG allowed');return;}
-  const prog=document.getElementById('upload-progress');
-  const fill=document.getElementById('progress-fill');
-  const status=document.getElementById('upload-status');
+  const prog=document.getElementById('upload-progress'),fill=document.getElementById('progress-fill'),status=document.getElementById('upload-status');
   prog.style.display='';status.textContent='Reading file...';fill.style.width='20%';
   const title=file.name.replace(/\.[^.]+$/,'');
   const type=file.type==='application/pdf'?'pdf':'image';
   try{
     let content='';
-    if(type==='image'){
-      fill.style.width='40%';status.textContent='Extracting text from image...';
-      content=await extractImage(file);
-    } else {
-      fill.style.width='40%';status.textContent='Extracting text from PDF...';
-      content=await extractPDF(file);
-    }
+    if(type==='image'){fill.style.width='40%';status.textContent='Extracting text from image...';content=await extractImage(file);}
+    else{fill.style.width='40%';status.textContent='Extracting text from PDF...';content=await extractPDF(file);}
     fill.style.width='90%';status.textContent='Saving...';
     notes.unshift({id:uid(),title,subject:'',type,content,createdAt:Date.now(),fileName:file.name});
     saveNotes();fill.style.width='100%';
@@ -620,8 +517,8 @@ async function extractPDF(file){
         let text='';
         for(let i=1;i<=Math.min(pdf.numPages,50);i++){
           const page=await pdf.getPage(i);
-          const content=await page.getTextContent();
-          text+=content.items.map(it=>it.str).join(' ')+'\n';
+          const c=await page.getTextContent();
+          text+=c.items.map(it=>it.str).join(' ')+'\n';
         }
         resolve(text.trim()||'No text extracted from this PDF.');
       }catch(err){reject(err);}
@@ -629,18 +526,15 @@ async function extractPDF(file){
     r.readAsArrayBuffer(file);
   });
 }
-
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
 
 async function extractImage(file){
   const b64=await toBase64(file);
-  const res=await callAI(
+  return callAI(
     [{role:'user',content:[{type:'image',source:{type:'base64',media_type:file.type,data:b64}},{type:'text',text:'Extract all text from this image exactly as written. Return only the extracted text.'}]}],
     'You are an OCR assistant. Extract text from images accurately.'
   );
-  return res;
 }
-
 function toBase64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(file);});}
 
 function addTextNote(){
@@ -656,17 +550,23 @@ function addTextNote(){
   renderNotes();renderHome();updateSelects();toast('Note saved');
 }
 
-// ── CORE AI CALL ──
+// ── CORE AI CALL (via Cloudflare Worker proxy) ──
 async function callAI(messages, system){
-  if(!canQuery()) throw new Error(`Daily limit of ${DAILY_LIMIT} queries reached. Come back tomorrow!`);
-  const res=await fetch('https://api.anthropic.com/v1/messages',{
+  if(!canQuery())throw new Error(`Daily limit of ${DAILY_LIMIT} queries reached. Come back tomorrow!`);
+  const res=await fetch(PROXY_URL,{
     method:'POST',
-    headers:{'Content-Type':'application/json','x-api-key':sessionKey,'anthropic-version':'2023-06-01'},
-    body:JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:3000,system,messages})
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      apiKey: sessionKey,
+      model:'claude-haiku-4-5-20251001',
+      max_tokens:3000,
+      system: system||'',
+      messages
+    })
   });
-  if(res.status===401)throw new Error('Invalid API key');
-  if(!res.ok){const e=await res.json();throw new Error(e.error?.message||'API error');}
+  if(!res.ok){const e=await res.json();throw new Error(e.error?.message||'Proxy error '+res.status);}
   const data=await res.json();
+  if(data.error)throw new Error(data.error);
   if(isPinMode)incrementUsed();
   updateUsagePill();
   return data.content?.map(b=>b.text||'').join('')||'';
@@ -680,16 +580,14 @@ function renderChat(){
     :'<div style="text-align:center;padding:2rem;color:var(--ink3);font-size:13px">Ask anything about your uploaded notes...</div>';
   cm.scrollTop=cm.scrollHeight;
 }
-
 function fmtAI(t){return esc(t).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n\n/g,'</p><p style="margin-top:7px">').replace(/\n/g,'<br>');}
-
 function qa(q){document.getElementById('chat-input').value=q;sendChat();}
 
 async function sendChat(){
   const input=document.getElementById('chat-input');
   const q=input.value.trim();if(!q)return;
   if(!notes.length){toast('Add notes first');return;}
-  if(!canQuery()){toast(`Daily limit reached. Come back tomorrow!`);return;}
+  if(!canQuery()){toast('Daily limit reached. Come back tomorrow!');return;}
   input.value='';
   chatHistory.push({role:'user',content:q});renderChat();
   const btn=document.getElementById('chat-btn');btn.disabled=true;btn.textContent='...';
@@ -708,25 +606,24 @@ async function sendChat(){
 // ── EXAM ──
 async function generateExam(){
   if(!notes.length){toast('Add notes first');return;}
-  if(!canQuery()){toast('Daily limit reached. Come back tomorrow!');return;}
+  if(!canQuery()){toast('Daily limit reached!');return;}
   const btn=document.getElementById('gen-btn');
-  const fid=document.getElementById('exam-filter').value;
-  const type=document.getElementById('exam-type').value;
-  const count=document.getElementById('exam-count').value;
-  const diff=document.getElementById('exam-diff').value;
+  const fid=document.getElementById('exam-filter').value,type=document.getElementById('exam-type').value;
+  const count=document.getElementById('exam-count').value,diff=document.getElementById('exam-diff').value;
   btn.disabled=true;btn.textContent='Generating...';
   document.getElementById('exam-results').innerHTML=`<div style="text-align:center;padding:2rem;color:var(--ink3)">Generating ${count} questions...</div>`;
   try{
     const ctx=buildContext(fid);
-    const ans=await callAI([{role:'user',content:`Generate exactly ${count} ${type} exam questions at ${diff} difficulty based ONLY on these notes. Number each question clearly. For MCQ include 4 options and mark the correct answer. Include model answers.\n\nNOTES:\n${ctx}`}],
-      'You are an exam question generator. Create clear, accurate questions from the provided notes only.');
+    const ans=await callAI([{role:'user',content:`Generate exactly ${count} ${type} exam questions at ${diff} difficulty based ONLY on these notes. Number each question. For MCQ include 4 options and correct answer. Include model answers.\n\nNOTES:\n${ctx}`}],
+      'You are an exam question generator. Create accurate questions from the provided notes only.');
     const qs=ans.split(/\n(?=\d+[\.\)])/g).filter(q=>q.trim());
     document.getElementById('exam-results').innerHTML=`
       <div style="display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px">
         <div style="font-size:13px;font-weight:600">${qs.length} questions generated</div>
-        <button class="btn sm" onclick="copyText('${esc(ans)}')">Copy all</button>
+        <button class="btn sm" onclick="navigator.clipboard.writeText(document.getElementById('exam-raw').textContent).then(()=>toast('Copied!'))">Copy all</button>
       </div>
-      ${qs.map((q,i)=>`<div class="result-card"><div style="display:flex;align-items:flex-start;gap:8px"><span class="q-num">${i+1}</span><p>${esc(q.replace(/^\d+[\.\)]\s*/,''))}</p></div></div>`).join('')}`;
+      <div id="exam-raw" style="display:none">${esc(ans)}</div>
+      ${qs.map((q,i)=>`<div class="result-card"><div style="display:flex;gap:8px;align-items:flex-start"><span class="q-num">${i+1}</span><p>${esc(q.replace(/^\d+[\.\)]\s*/,''))}</p></div></div>`).join('')}`;
   }catch(e){document.getElementById('exam-results').innerHTML=`<div class="result-card" style="color:var(--red)">Error: ${esc(e.message)}</div>`;}
   btn.disabled=false;btn.textContent='Generate questions';
 }
@@ -736,22 +633,20 @@ async function summarize(){
   const topic=document.getElementById('sum-topic').value.trim();
   if(!topic){toast('Enter a topic');return;}
   if(!notes.length){toast('Add notes first');return;}
-  if(!canQuery()){toast('Daily limit reached. Come back tomorrow!');return;}
-  const btn=document.getElementById('sum-btn');
-  const fid=document.getElementById('sum-filter').value;
-  const style=document.getElementById('sum-style').value;
-  const styleMap={concise:'Write a concise 3-5 sentence summary.',detailed:'Write a detailed comprehensive summary.',bullets:'Summarize as structured bullet points.',eli5:'Explain in the simplest possible way for a beginner.'};
+  if(!canQuery()){toast('Daily limit reached!');return;}
+  const btn=document.getElementById('sum-btn'),fid=document.getElementById('sum-filter').value,style=document.getElementById('sum-style').value;
+  const styleMap={concise:'Write a concise 3-5 sentence summary.',detailed:'Write a detailed comprehensive summary.',bullets:'Summarize as structured bullet points.',eli5:'Explain in the simplest way for a beginner.'};
   btn.disabled=true;btn.textContent='Summarizing...';
   document.getElementById('sum-results').innerHTML=`<div style="text-align:center;padding:2rem;color:var(--ink3)">Summarizing "${esc(topic)}"...</div>`;
   try{
     const ctx=buildContext(fid);
-    const ans=await callAI([{role:'user',content:`Based ONLY on these notes, summarize the topic: "${topic}". ${styleMap[style]}\n\nNOTES:\n${ctx}`}],
+    const ans=await callAI([{role:'user',content:`Based ONLY on these notes, summarize: "${topic}". ${styleMap[style]}\n\nNOTES:\n${ctx}`}],
       'You are a study assistant. Summarize topics from student notes clearly and accurately.');
     document.getElementById('sum-results').innerHTML=`
       <div class="result-card" style="margin-top:14px">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;align-items:center">
           <h4 style="font-family:'Instrument Serif',serif;font-size:16px">${esc(topic)}</h4>
-          <button class="btn sm" onclick="copyText(this.closest('.result-card').querySelector('p').textContent)">Copy</button>
+          <button class="btn sm" onclick="navigator.clipboard.writeText(this.closest('.result-card').querySelector('p').textContent).then(()=>toast('Copied!'))">Copy</button>
         </div>
         <p>${esc(ans)}</p>
       </div>`;
@@ -761,22 +656,19 @@ async function summarize(){
 
 // ── COMPARE ──
 async function compare(){
-  const t1=document.getElementById('cmp-t1').value.trim();
-  const t2=document.getElementById('cmp-t2').value.trim();
+  const t1=document.getElementById('cmp-t1').value.trim(),t2=document.getElementById('cmp-t2').value.trim();
   if(!t1||!t2){toast('Enter both topics');return;}
   if(!notes.length){toast('Add notes first');return;}
-  if(!canQuery()){toast('Daily limit reached. Come back tomorrow!');return;}
-  const btn=document.getElementById('cmp-btn');
-  const fid=document.getElementById('cmp-filter').value;
+  if(!canQuery()){toast('Daily limit reached!');return;}
+  const btn=document.getElementById('cmp-btn'),fid=document.getElementById('cmp-filter').value;
   btn.disabled=true;btn.textContent='Comparing...';
   document.getElementById('cmp-results').innerHTML=`<div style="text-align:center;padding:2rem;color:var(--ink3)">Comparing "${esc(t1)}" vs "${esc(t2)}"...</div>`;
   try{
     const ctx=buildContext(fid);
     const ans=await callAI([{role:'user',content:`Based ONLY on these notes, compare "${t1}" and "${t2}". Return ONLY valid JSON (no markdown):
 {"topic1":{"name":"${t1}","definition":"...","key_points":["..."]},"topic2":{"name":"${t2}","definition":"...","key_points":["..."]},"similarities":["..."],"differences":["..."],"when_to_use":"..."}\n\nNOTES:\n${ctx}`}],
-      'You are a study assistant. Compare topics from student notes and return structured JSON only.');
-    let raw=ans.replace(/```json|```/g,'').trim();
-    const cmp=JSON.parse(raw);
+      'You are a study assistant. Compare topics from student notes. Return JSON only.');
+    const cmp=JSON.parse(ans.replace(/```json|```/g,'').trim());
     const list=arr=>(arr||[]).map(i=>`<li style="margin-bottom:4px;color:var(--ink2);font-size:13px">${esc(i)}</li>`).join('');
     document.getElementById('cmp-results').innerHTML=`
       <div style="margin-top:14px">
@@ -804,16 +696,10 @@ async function compare(){
   btn.disabled=false;btn.textContent='Compare';
 }
 
-function copyText(t){navigator.clipboard.writeText(t).then(()=>toast('Copied!')).catch(()=>toast('Copy failed'));}
-
-// auto-start if returning user (own key saved)
+// auto-login if returning user with saved own key
 window.addEventListener('load',()=>{
   const saved=localStorage.getItem('sr_own_key');
-  if(saved&&saved.startsWith('sk-')){
-    isPinMode=false;sessionKey=saved;
-    document.getElementById('own-key-input').value=saved;
-    startApp();
-  }
+  if(saved&&saved.startsWith('sk-')){isPinMode=false;sessionKey=saved;startApp();}
 });
 </script>
 </body>
