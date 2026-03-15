@@ -20,6 +20,13 @@
   --shadow-md:0 4px 20px rgba(0,0,0,0.09);
 }
 body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;font-size:14px;line-height:1.6}
+
+/* CONFIG ERROR BANNER */
+.config-err{background:#fff3cd;border:1px solid #ffc107;color:#856404;padding:1rem 1.5rem;font-size:13px;line-height:1.6;border-radius:8px;margin:1rem}
+.config-err strong{display:block;margin-bottom:4px;font-size:14px}
+.config-err code{background:#fff8e1;padding:2px 6px;border-radius:4px;font-family:monospace;font-size:12px}
+
+/* GATE */
 .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem}
 .gate-box{background:var(--paper);border:1px solid var(--border2);border-radius:var(--rxl);padding:2.5rem 2rem;width:100%;max-width:420px;box-shadow:var(--shadow-md)}
 .gate-logo{font-family:'Instrument Serif',serif;font-size:26px;margin-bottom:.3rem}
@@ -36,6 +43,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);m
 .gate-pin{text-align:center;letter-spacing:.2em;font-weight:600;font-size:18px}
 .gate-err{font-size:12px;color:var(--red);min-height:18px;margin-bottom:6px}
 .gate-hint{font-size:11px;color:var(--ink3);margin-top:.8rem;line-height:1.6;text-align:center}
+
+/* APP */
 .app{display:none;min-height:100vh;flex-direction:column}
 .topbar{background:var(--paper);border-bottom:1px solid var(--border);padding:0 1.5rem;display:flex;align-items:center;gap:1rem;height:54px;position:sticky;top:0;z-index:100}
 .tb-logo{font-family:'Instrument Serif',serif;font-size:17px;color:var(--ink);display:flex;align-items:center;gap:7px;flex-shrink:0}
@@ -55,7 +64,7 @@ input,select,textarea{font-family:inherit;font-size:13px;color:var(--ink);backgr
 input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,0.1)}
 textarea{resize:vertical}select{cursor:pointer}
 .btn{padding:9px 18px;font-size:13px;font-weight:500;border:1px solid var(--border2);border-radius:var(--r);background:var(--paper2);color:var(--ink);cursor:pointer;font-family:inherit;transition:all .15s;box-shadow:var(--shadow)}
-.btn:hover{background:var(--paper3);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn:hover{background:var(--paper3);transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
 .btn.primary{background:var(--ink);color:var(--paper);border-color:transparent}.btn.primary:hover{opacity:.88}
 .btn.accent{background:var(--accent);color:#fff;border-color:transparent}.btn.accent:hover{opacity:.9}
@@ -72,13 +81,13 @@ textarea{resize:vertical}select{cursor:pointer}
 .stat-label{font-size:12px;color:var(--ink3);margin-top:2px}
 .quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:1.2rem}
 .quick-btn{padding:14px;border:1px solid var(--border);border-radius:var(--r);background:var(--paper);cursor:pointer;text-align:left;font-family:inherit;transition:all .15s;box-shadow:var(--shadow)}
-.quick-btn:hover{border-color:var(--accent);background:var(--accent-light);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.quick-btn:hover{border-color:var(--accent);background:var(--accent-light);transform:translateY(-2px)}
 .qb-icon{font-size:20px;margin-bottom:4px}
 .qb-title{font-size:13px;font-weight:600;color:var(--ink)}
 .qb-sub{font-size:11px;color:var(--ink3);margin-top:2px}
 .notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px}
 .note-card{background:var(--paper);border:1px solid var(--border);border-radius:var(--rl);padding:14px;box-shadow:var(--shadow);cursor:pointer;transition:all .15s;position:relative}
-.note-card:hover{border-color:var(--accent);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.note-card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .note-title{font-weight:600;font-size:14px;margin-bottom:4px}
 .note-meta{font-size:11px;color:var(--ink3);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .note-preview{font-size:12px;color:var(--ink2);margin-top:6px;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -107,7 +116,7 @@ textarea{resize:vertical}select{cursor:pointer}
 .msg-av.ai{background:var(--ink);color:var(--paper)}
 .msg-av.user{background:var(--accent);color:#fff}
 .msg-bubble{padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.6;max-width:80%}
-.msg-bubble.ai{background:var(--paper);border:1px solid var(--border);color:var(--ink)}
+.msg-bubble.ai{background:var(--paper);border:1px solid var(--border)}
 .msg-bubble.user{background:var(--accent);color:#fff}
 .typing{display:flex;gap:4px;align-items:center;padding:8px 12px}
 .typing span{width:6px;height:6px;border-radius:50%;background:var(--ink3);animation:bounce 1s infinite}
@@ -126,10 +135,8 @@ textarea{resize:vertical}select{cursor:pointer}
 .exhausted-bar{background:var(--red-bg);border:1px solid var(--red-border);border-radius:var(--r);padding:10px 13px;font-size:13px;color:var(--red);margin-bottom:12px;text-align:center}
 .empty{color:var(--ink3);font-size:13px;text-align:center;padding:3rem 1rem}
 .empty-icon{font-size:36px;margin-bottom:8px}
-#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:12px;padding:8px 18px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9999;white-space:nowrap;box-shadow:var(--shadow-md)}
-::-webkit-scrollbar{width:5px;height:5px}
-::-webkit-scrollbar-track{background:var(--paper2)}
-::-webkit-scrollbar-thumb{background:var(--paper3);border-radius:3px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:12px;padding:8px 18px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9999;white-space:nowrap}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--paper2)}::-webkit-scrollbar-thumb{background:var(--paper3);border-radius:3px}
 </style>
 </head>
 <body>
@@ -335,45 +342,63 @@ textarea{resize:vertical}select{cursor:pointer}
 
 <script>
 // ═══════════════════════════════════════════════════════
-//  CONFIG — fill these 3 values before deploying
+//  CONFIG — fill these before deploying
 // ═══════════════════════════════════════════════════════
-const OWNER_KEY   = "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'; // your sk-ant-... key
-const ACCESS_PIN  = '9606';                         // PIN for friends
-const DAILY_LIMIT = 5;                              // free queries/device/day
-
-// Your Cloudflare Worker URL — deploy worker.js first, paste URL here
-// Format: https://your-worker-name.your-name.workers.dev
-const PROXY_URL   = 'https://curly-violet-16f7.tanvikorada.workers.dev/';
+var CONFIG = {
+  OWNER_KEY:   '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',
+  ACCESS_PIN:  '9606',
+  DAILY_LIMIT: 5,
+  PROXY_URL:   'https://curly-violet-16f7.tanvikorada.workers.dev/'
+};
 // ═══════════════════════════════════════════════════════
 
-let notes=[], chatHistory=[], currentFilter='', sessionKey='', isPinMode=false;
+// validate config on load — shows warning but never crashes the app
+window.addEventListener('DOMContentLoaded', function() {
+  var errs = [];
+  if (!CONFIG.OWNER_KEY || CONFIG.OWNER_KEY.indexOf('sk-') !== 0) errs.push('OWNER_KEY is missing or invalid (must start with sk-)');
+  if (!CONFIG.PROXY_URL || CONFIG.PROXY_URL.indexOf('http') !== 0) errs.push('PROXY_URL is missing or invalid (must start with https://)');
+  if (errs.length) {
+    var banner = document.createElement('div');
+    banner.className = 'config-err';
+    banner.innerHTML = '<strong>⚠ Config incomplete — open the HTML file and fill in the CONFIG block</strong>' + errs.map(function(e){return '<div>• ' + e + '</div>';}).join('');
+    document.body.insertBefore(banner, document.body.firstChild);
+  }
+
+  // auto-login returning user with saved own key
+  var saved = localStorage.getItem('sr_own_key');
+  if (saved && saved.indexOf('sk-') === 0) {
+    isPinMode = false;
+    sessionKey = saved;
+    startApp();
+  }
+});
+
+var notes = [], chatHistory = [], currentFilter = '', sessionKey = '', isPinMode = false;
 
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
 function today(){return new Date().toISOString().slice(0,10);}
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.opacity='1';setTimeout(()=>t.style.opacity='0',2100);}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.opacity='1';setTimeout(function(){t.style.opacity='0';},2100);}
 
-// ── RATE LIMIT ──
 function getUsed(){return parseInt(localStorage.getItem('sr_usage_'+today())||'0');}
 function incrementUsed(){localStorage.setItem('sr_usage_'+today(),getUsed()+1);}
-function canQuery(){return !isPinMode||getUsed()<DAILY_LIMIT;}
-function remaining(){return isPinMode?Math.max(0,DAILY_LIMIT-getUsed()):'∞';}
+function canQuery(){return !isPinMode||getUsed()<CONFIG.DAILY_LIMIT;}
+function remaining(){return isPinMode?Math.max(0,CONFIG.DAILY_LIMIT-getUsed()):'∞';}
 function updateUsagePill(){
-  const p=document.getElementById('usage-pill');
+  var p=document.getElementById('usage-pill');
   if(!isPinMode){p.textContent='∞ queries';p.className='usage-pill owned';return;}
-  const r=remaining();
+  var r=remaining();
   p.textContent=r+' queries left today';
   p.className='usage-pill '+(r>2?'limited':r>0?'limited':'exhausted');
 }
 function limitBarHTML(){
   if(!isPinMode)return '';
-  const r=remaining();
-  if(r<=0)return`<div class="exhausted-bar">You've used all ${DAILY_LIMIT} free queries today. Come back tomorrow, or switch to your own API key.</div>`;
-  if(r<=2)return`<div class="limit-bar">⚠ Only ${r} free ${r===1?'query':'queries'} left today.</div>`;
+  var r=remaining();
+  if(r<=0)return'<div class="exhausted-bar">You\'ve used all '+CONFIG.DAILY_LIMIT+' free queries today. Come back tomorrow, or use your own API key.</div>';
+  if(r<=2)return'<div class="limit-bar">⚠ Only '+r+' free '+(r===1?'query':'queries')+' left today.</div>';
   return'';
 }
 
-// ── GATE ──
 function selectMode(m){
   document.getElementById('opt-pin').classList.toggle('selected',m==='pin');
   document.getElementById('opt-own').classList.toggle('selected',m==='own');
@@ -382,22 +407,44 @@ function selectMode(m){
   document.getElementById('gate-err').textContent='';
   document.getElementById('own-err').textContent='';
 }
+
 function unlock(){
-  const pin=document.getElementById('pin-input').value.trim();
-  if(pin!==ACCESS_PIN){document.getElementById('gate-err').textContent='Wrong PIN. Ask Tanvi for the code.';document.getElementById('pin-input').value='';return;}
-  isPinMode=true;sessionKey=OWNER_KEY;startApp();
+  var pin=document.getElementById('pin-input').value.trim();
+  if(pin!==CONFIG.ACCESS_PIN){
+    document.getElementById('gate-err').textContent='Wrong PIN. Ask Tanvi for the code.';
+    document.getElementById('pin-input').value='';
+    return;
+  }
+  if(!CONFIG.OWNER_KEY||CONFIG.OWNER_KEY.indexOf('sk-')!==0){
+    document.getElementById('gate-err').textContent='App not configured yet. Tell Tanvi the config is missing.';
+    return;
+  }
+  isPinMode=true;
+  sessionKey=CONFIG.OWNER_KEY;
+  startApp();
 }
+
 function unlockOwn(){
-  const k=document.getElementById('own-key-input').value.trim();
-  if(!k.startsWith('sk-')){document.getElementById('own-err').textContent='Enter a valid Anthropic key (starts with sk-ant-...)';return;}
-  isPinMode=false;sessionKey=k;localStorage.setItem('sr_own_key',k);startApp();
+  var k=document.getElementById('own-key-input').value.trim();
+  if(!k||k.indexOf('sk-')!==0){
+    document.getElementById('own-err').textContent='Enter a valid Anthropic key (starts with sk-ant-...)';
+    return;
+  }
+  isPinMode=false;
+  sessionKey=k;
+  localStorage.setItem('sr_own_key',k);
+  startApp();
 }
+
 function startApp(){
   loadNotes();
   document.getElementById('gate').style.display='none';
   document.getElementById('app').style.display='flex';
-  updateUsagePill();renderHome();updateSelects();
+  updateUsagePill();
+  renderHome();
+  updateSelects();
 }
+
 function signOut(){
   sessionKey='';isPinMode=false;chatHistory=[];
   document.getElementById('app').style.display='none';
@@ -406,119 +453,125 @@ function signOut(){
   document.getElementById('own-key-input').value='';
 }
 
-// ── DATA ──
 function loadNotes(){try{notes=JSON.parse(localStorage.getItem('sr_notes')||'[]');}catch(e){notes=[];}}
 function saveNotes(){localStorage.setItem('sr_notes',JSON.stringify(notes));}
 
-// ── TABS ──
 function sw(name){
-  const names=['home','notes','ask','exam','summarize','compare'];
-  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',names[i]===name));
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  var names=['home','notes','ask','exam','summarize','compare'];
+  document.querySelectorAll('.tab').forEach(function(t,i){t.classList.toggle('active',names[i]===name);});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
   document.getElementById('panel-'+name).classList.add('active');
   updateUsagePill();
   if(name==='home')renderHome();
   if(name==='notes')renderNotes();
   if(name==='ask'){updateSelects();renderChat();}
-  if(['exam','summarize','compare'].includes(name))updateSelects();
-  ['ask','exam','sum','cmp'].forEach(p=>{const el=document.getElementById(p+'-limit-bar');if(el)el.innerHTML=limitBarHTML();});
-}
-function updateSelects(){
-  const opts=`<option value="">All notes</option>`+notes.map(n=>`<option value="${n.id}">${esc(n.title)}</option>`).join('');
-  ['ask-filter','exam-filter','sum-filter','cmp-filter'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=opts;});
-  if(currentFilter){const el=document.getElementById('ask-filter');if(el)el.value=currentFilter;}
-  updateCtx();
-}
-function updateCtx(){
-  currentFilter=document.getElementById('ask-filter')?.value||'';
-  const name=currentFilter?notes.find(n=>n.id===currentFilter)?.title||'Selected':'All '+notes.length+' notes';
-  const lbl=document.getElementById('ask-ctx-label');if(lbl)lbl.textContent='Using: '+name;
-  const cl=document.getElementById('chat-note-label');if(cl)cl.textContent=name;
-}
-function getCtxNotes(fid){return fid?notes.filter(n=>n.id===fid):notes;}
-function buildContext(fid){
-  const cn=getCtxNotes(fid||currentFilter);
-  if(!cn.length)return'No notes uploaded yet.';
-  return cn.map(n=>`=== ${n.title}${n.subject?' ('+n.subject+')':''} [${n.type}] ===\n${n.content}`).join('\n\n');
+  if(['exam','summarize','compare'].indexOf(name)>-1)updateSelects();
+  ['ask','exam','sum','cmp'].forEach(function(p){
+    var el=document.getElementById(p+'-limit-bar');
+    if(el)el.innerHTML=limitBarHTML();
+  });
 }
 
-// ── HOME ──
+function updateSelects(){
+  var opts='<option value="">All notes</option>'+notes.map(function(n){return'<option value="'+n.id+'">'+esc(n.title)+'</option>';}).join('');
+  ['ask-filter','exam-filter','sum-filter','cmp-filter'].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.innerHTML=opts;
+  });
+  if(currentFilter){var el=document.getElementById('ask-filter');if(el)el.value=currentFilter;}
+  updateCtx();
+}
+
+function updateCtx(){
+  currentFilter=document.getElementById('ask-filter')?document.getElementById('ask-filter').value:'';
+  var name=currentFilter?(notes.find(function(n){return n.id===currentFilter;})||{}).title||'Selected':'All '+notes.length+' notes';
+  var lbl=document.getElementById('ask-ctx-label');if(lbl)lbl.textContent='Using: '+name;
+  var cl=document.getElementById('chat-note-label');if(cl)cl.textContent=name;
+}
+
+function getCtxNotes(fid){return fid?notes.filter(function(n){return n.id===fid;}):notes;}
+function buildContext(fid){
+  var cn=getCtxNotes(fid||currentFilter);
+  if(!cn.length)return'No notes uploaded yet.';
+  return cn.map(function(n){return'=== '+n.title+(n.subject?' ('+n.subject+')':'')+' ['+n.type+'] ===\n'+n.content;}).join('\n\n');
+}
+
 function renderHome(){
-  const pdfs=notes.filter(n=>n.type==='pdf').length,imgs=notes.filter(n=>n.type==='image').length;
-  const chars=notes.reduce((a,n)=>a+(n.content?.length||0),0);
-  document.getElementById('home-stats').innerHTML=`
-    <div class="stat"><div class="stat-val">${notes.length}</div><div class="stat-label">Total notes</div></div>
-    <div class="stat"><div class="stat-val">${pdfs+imgs}</div><div class="stat-label">Files uploaded</div></div>
-    <div class="stat"><div class="stat-val">${Math.round(chars/1000)}k</div><div class="stat-label">Chars indexed</div></div>`;
-  const recent=notes.slice(0,4);
+  var pdfs=notes.filter(function(n){return n.type==='pdf';}).length;
+  var imgs=notes.filter(function(n){return n.type==='image';}).length;
+  var chars=notes.reduce(function(a,n){return a+(n.content?n.content.length:0);},0);
+  document.getElementById('home-stats').innerHTML=
+    '<div class="stat"><div class="stat-val">'+notes.length+'</div><div class="stat-label">Total notes</div></div>'+
+    '<div class="stat"><div class="stat-val">'+(pdfs+imgs)+'</div><div class="stat-label">Files uploaded</div></div>'+
+    '<div class="stat"><div class="stat-val">'+Math.round(chars/1000)+'k</div><div class="stat-label">Chars indexed</div></div>';
+  var recent=notes.slice(0,4);
   document.getElementById('home-recent').innerHTML=recent.length
-    ?`<div class="notes-grid">${recent.map(n=>noteCardHTML(n)).join('')}</div>`
+    ?'<div class="notes-grid">'+recent.map(noteCardHTML).join('')+'</div>'
     :'<div class="empty"><div class="empty-icon">📚</div>No notes yet. Add some in My Notes tab.</div>';
 }
 
-// ── NOTES ──
 function renderNotes(){
   document.getElementById('notes-count').textContent=notes.length+' note'+(notes.length!==1?'s':'');
   document.getElementById('notes-grid').innerHTML=notes.length
-    ?notes.map(n=>noteCardHTML(n)).join('')
+    ?notes.map(noteCardHTML).join('')
     :'<div class="empty" style="grid-column:1/-1"><div class="empty-icon">📭</div>No notes yet.</div>';
 }
-function noteCardHTML(n){
-  const tc={pdf:'nt-pdf',text:'nt-text',image:'nt-image'}[n.type]||'nt-text';
-  const tl={pdf:'PDF',text:'Text',image:'Image'}[n.type]||'Note';
-  const prev=(n.content||'').slice(0,90).replace(/\n/g,' ');
-  const date=new Date(n.createdAt).toLocaleDateString([],{month:'short',day:'numeric'});
-  return`<div class="note-card" onclick="selectNote('${n.id}')">
-    <button class="note-del" onclick="event.stopPropagation();delNote('${n.id}')">✕</button>
-    <div class="note-title">${esc(n.title)}</div>
-    <div class="note-meta"><span class="note-type ${tc}">${tl}</span>${n.subject?`<span>${esc(n.subject)}</span>`:''}<span style="margin-left:auto">${date}</span></div>
-    <div class="note-preview">${esc(prev)}${prev.length>=90?'...':''}</div>
-  </div>`;
-}
-function selectNote(id){sw('ask');const el=document.getElementById('ask-filter');if(el){el.value=id;updateCtx();}}
-function delNote(id){if(!confirm('Delete note?'))return;notes=notes.filter(n=>n.id!==id);saveNotes();renderNotes();renderHome();updateSelects();toast('Note deleted');}
 
-// ── FILE UPLOAD ──
+function noteCardHTML(n){
+  var tc={pdf:'nt-pdf',text:'nt-text',image:'nt-image'}[n.type]||'nt-text';
+  var tl={pdf:'PDF',text:'Text',image:'Image'}[n.type]||'Note';
+  var prev=(n.content||'').slice(0,90).replace(/\n/g,' ');
+  var date=new Date(n.createdAt).toLocaleDateString([],{month:'short',day:'numeric'});
+  return'<div class="note-card" onclick="selectNote(\''+n.id+'\')">'+
+    '<button class="note-del" onclick="event.stopPropagation();delNote(\''+n.id+'\')">✕</button>'+
+    '<div class="note-title">'+esc(n.title)+'</div>'+
+    '<div class="note-meta"><span class="note-type '+tc+'">'+tl+'</span>'+(n.subject?'<span>'+esc(n.subject)+'</span>':'')+'<span style="margin-left:auto">'+date+'</span></div>'+
+    '<div class="note-preview">'+esc(prev)+(prev.length>=90?'...':'')+'</div>'+
+  '</div>';
+}
+
+function selectNote(id){sw('ask');var el=document.getElementById('ask-filter');if(el){el.value=id;updateCtx();}}
+function delNote(id){if(!confirm('Delete note?'))return;notes=notes.filter(function(n){return n.id!==id;});saveNotes();renderNotes();renderHome();updateSelects();toast('Note deleted');}
+
 function dragOver(e){e.preventDefault();document.getElementById('upload-zone').classList.add('drag');}
 function dragLeave(){document.getElementById('upload-zone').classList.remove('drag');}
-function dropFile(e){e.preventDefault();document.getElementById('upload-zone').classList.remove('drag');const f=e.dataTransfer.files[0];if(f)processFile(f);}
-function handleFile(e){const f=e.target.files[0];if(f)processFile(f);e.target.value='';}
+function dropFile(e){e.preventDefault();document.getElementById('upload-zone').classList.remove('drag');var f=e.dataTransfer.files[0];if(f)processFile(f);}
+function handleFile(e){var f=e.target.files[0];if(f)processFile(f);e.target.value='';}
 
 async function processFile(file){
-  const allowed=['application/pdf','image/png','image/jpeg','image/jpg'];
-  if(!allowed.includes(file.type)){toast('Only PDF, PNG, JPG allowed');return;}
-  const prog=document.getElementById('upload-progress'),fill=document.getElementById('progress-fill'),status=document.getElementById('upload-status');
+  var allowed=['application/pdf','image/png','image/jpeg','image/jpg'];
+  if(allowed.indexOf(file.type)===-1){toast('Only PDF, PNG, JPG allowed');return;}
+  var prog=document.getElementById('upload-progress'),fill=document.getElementById('progress-fill'),status=document.getElementById('upload-status');
   prog.style.display='';status.textContent='Reading file...';fill.style.width='20%';
-  const title=file.name.replace(/\.[^.]+$/,'');
-  const type=file.type==='application/pdf'?'pdf':'image';
+  var title=file.name.replace(/\.[^.]+$/,'');
+  var type=file.type==='application/pdf'?'pdf':'image';
   try{
-    let content='';
+    var content='';
     if(type==='image'){fill.style.width='40%';status.textContent='Extracting text from image...';content=await extractImage(file);}
     else{fill.style.width='40%';status.textContent='Extracting text from PDF...';content=await extractPDF(file);}
     fill.style.width='90%';status.textContent='Saving...';
-    notes.unshift({id:uid(),title,subject:'',type,content,createdAt:Date.now(),fileName:file.name});
+    notes.unshift({id:uid(),title:title,subject:'',type:type,content:content,createdAt:Date.now(),fileName:file.name});
     saveNotes();fill.style.width='100%';
-    status.textContent=`Done! ${Math.round(content.length/1000)}k characters extracted.`;
-    setTimeout(()=>{prog.style.display='none';fill.style.width='0%';},2000);
-    renderNotes();renderHome();updateSelects();toast(`"${title}" added`);
+    status.textContent='Done! '+Math.round(content.length/1000)+'k characters extracted.';
+    setTimeout(function(){prog.style.display='none';fill.style.width='0%';},2000);
+    renderNotes();renderHome();updateSelects();toast('"'+title+'" added');
   }catch(e){status.textContent='Error: '+e.message;fill.style.width='0%';}
 }
 
 async function extractPDF(file){
-  return new Promise((resolve,reject)=>{
-    const r=new FileReader();
-    r.onload=async(e)=>{
+  return new Promise(function(resolve,reject){
+    var r=new FileReader();
+    r.onload=async function(e){
       try{
         if(!window.pdfjsLib){
           await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
           window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
         }
-        const pdf=await window.pdfjsLib.getDocument({data:e.target.result}).promise;
-        let text='';
-        for(let i=1;i<=Math.min(pdf.numPages,50);i++){
-          const page=await pdf.getPage(i);
-          const c=await page.getTextContent();
-          text+=c.items.map(it=>it.str).join(' ')+'\n';
+        var pdf=await window.pdfjsLib.getDocument({data:e.target.result}).promise;
+        var text='';
+        for(var i=1;i<=Math.min(pdf.numPages,50);i++){
+          var page=await pdf.getPage(i);
+          var c=await page.getTextContent();
+          text+=c.items.map(function(it){return it.str;}).join(' ')+'\n';
         }
         resolve(text.trim()||'No text extracted from this PDF.');
       }catch(err){reject(err);}
@@ -526,23 +579,24 @@ async function extractPDF(file){
     r.readAsArrayBuffer(file);
   });
 }
-function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
 
 async function extractImage(file){
-  const b64=await toBase64(file);
+  var b64=await toBase64(file);
   return callAI(
     [{role:'user',content:[{type:'image',source:{type:'base64',media_type:file.type,data:b64}},{type:'text',text:'Extract all text from this image exactly as written. Return only the extracted text.'}]}],
-    'You are an OCR assistant. Extract text from images accurately.'
+    'You are an OCR assistant. Extract text accurately.'
   );
 }
-function toBase64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(file);});}
+function toBase64(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result.split(',')[1]);};r.onerror=rej;r.readAsDataURL(file);});}
 
 function addTextNote(){
-  const title=document.getElementById('note-title').value.trim();
-  const content=document.getElementById('note-text').value.trim();
-  const subject=document.getElementById('note-subject').value.trim();
+  var title=document.getElementById('note-title').value.trim();
+  var content=document.getElementById('note-text').value.trim();
+  var subject=document.getElementById('note-subject').value.trim();
   if(!title||!content){toast('Title and content required');return;}
-  notes.unshift({id:uid(),title,subject,type:'text',content,createdAt:Date.now()});
+  notes.unshift({id:uid(),title:title,subject:subject,type:'text',content:content,createdAt:Date.now()});
   saveNotes();
   document.getElementById('note-title').value='';
   document.getElementById('note-text').value='';
@@ -550,33 +604,33 @@ function addTextNote(){
   renderNotes();renderHome();updateSelects();toast('Note saved');
 }
 
-// ── CORE AI CALL (via Cloudflare Worker proxy) ──
+// ── CORE AI CALL via Cloudflare Worker proxy ──
 async function callAI(messages, system){
-  if(!canQuery())throw new Error(`Daily limit of ${DAILY_LIMIT} queries reached. Come back tomorrow!`);
-  const res=await fetch(PROXY_URL,{
+  if(!canQuery())throw new Error('Daily limit of '+CONFIG.DAILY_LIMIT+' queries reached. Come back tomorrow!');
+  if(!CONFIG.PROXY_URL||CONFIG.PROXY_URL.indexOf('http')!==0)throw new Error('Proxy URL not configured. Open the HTML and fill in PROXY_URL.');
+  var res=await fetch(CONFIG.PROXY_URL,{
     method:'POST',
     headers:{'Content-Type':'application/json'},
     body:JSON.stringify({
-      apiKey: sessionKey,
+      apiKey:sessionKey,
       model:'claude-haiku-4-5-20251001',
       max_tokens:3000,
-      system: system||'',
-      messages
+      system:system||'',
+      messages:messages
     })
   });
-  if(!res.ok){const e=await res.json();throw new Error(e.error?.message||'Proxy error '+res.status);}
-  const data=await res.json();
+  var data=await res.json();
   if(data.error)throw new Error(data.error);
+  if(!res.ok)throw new Error('Proxy error '+res.status);
   if(isPinMode)incrementUsed();
   updateUsagePill();
-  return data.content?.map(b=>b.text||'').join('')||'';
+  return(data.content||[]).map(function(b){return b.text||'';}).join('');
 }
 
-// ── CHAT ──
 function renderChat(){
-  const cm=document.getElementById('chat-msgs');if(!cm)return;
+  var cm=document.getElementById('chat-msgs');if(!cm)return;
   cm.innerHTML=chatHistory.length
-    ?chatHistory.map(m=>`<div class="msg-wrap ${m.role}"><div class="msg-av ${m.role}">${m.role==='ai'?'AI':'Me'}</div><div class="msg-bubble ${m.role}">${m.role==='ai'?fmtAI(m.content):esc(m.content)}</div></div>`).join('')
+    ?chatHistory.map(function(m){return'<div class="msg-wrap '+m.role+'"><div class="msg-av '+m.role+'">'+(m.role==='ai'?'AI':'Me')+'</div><div class="msg-bubble '+m.role+'">'+(m.role==='ai'?fmtAI(m.content):esc(m.content))+'</div></div>';}).join('')
     :'<div style="text-align:center;padding:2rem;color:var(--ink3);font-size:13px">Ask anything about your uploaded notes...</div>';
   cm.scrollTop=cm.scrollHeight;
 }
@@ -584,123 +638,101 @@ function fmtAI(t){return esc(t).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').
 function qa(q){document.getElementById('chat-input').value=q;sendChat();}
 
 async function sendChat(){
-  const input=document.getElementById('chat-input');
-  const q=input.value.trim();if(!q)return;
+  var input=document.getElementById('chat-input');
+  var q=input.value.trim();if(!q)return;
   if(!notes.length){toast('Add notes first');return;}
   if(!canQuery()){toast('Daily limit reached. Come back tomorrow!');return;}
   input.value='';
   chatHistory.push({role:'user',content:q});renderChat();
-  const btn=document.getElementById('chat-btn');btn.disabled=true;btn.textContent='...';
-  const cm=document.getElementById('chat-msgs');
-  cm.innerHTML+=`<div class="msg-wrap ai"><div class="msg-av ai">AI</div><div class="msg-bubble ai"><div class="typing"><span></span><span></span><span></span></div></div></div>`;
+  var btn=document.getElementById('chat-btn');btn.disabled=true;btn.textContent='...';
+  var cm=document.getElementById('chat-msgs');
+  cm.innerHTML+='<div class="msg-wrap ai"><div class="msg-av ai">AI</div><div class="msg-bubble ai"><div class="typing"><span></span><span></span><span></span></div></div></div>';
   cm.scrollTop=cm.scrollHeight;
   try{
-    const ctx=buildContext(currentFilter);
-    const msgs=[...chatHistory.slice(0,-1).map(m=>({role:m.role==='ai'?'assistant':'user',content:m.content})),{role:'user',content:q}];
-    const ans=await callAI(msgs,`You are a helpful study assistant. Answer ONLY from the student's notes below. Be clear and student-friendly.\n\nNOTES:\n${ctx}`);
+    var ctx=buildContext(currentFilter);
+    var msgs=chatHistory.slice(0,-1).map(function(m){return{role:m.role==='ai'?'assistant':'user',content:m.content};});
+    msgs.push({role:'user',content:q});
+    var ans=await callAI(msgs,'You are a helpful study assistant. Answer ONLY from the student\'s notes below. Be clear and student-friendly.\n\nNOTES:\n'+ctx);
     chatHistory.push({role:'ai',content:ans});
   }catch(e){chatHistory.push({role:'ai',content:'Error: '+e.message});}
   renderChat();btn.disabled=false;btn.textContent='Ask';
 }
 
-// ── EXAM ──
 async function generateExam(){
   if(!notes.length){toast('Add notes first');return;}
   if(!canQuery()){toast('Daily limit reached!');return;}
-  const btn=document.getElementById('gen-btn');
-  const fid=document.getElementById('exam-filter').value,type=document.getElementById('exam-type').value;
-  const count=document.getElementById('exam-count').value,diff=document.getElementById('exam-diff').value;
+  var btn=document.getElementById('gen-btn');
+  var fid=document.getElementById('exam-filter').value,type=document.getElementById('exam-type').value;
+  var count=document.getElementById('exam-count').value,diff=document.getElementById('exam-diff').value;
   btn.disabled=true;btn.textContent='Generating...';
-  document.getElementById('exam-results').innerHTML=`<div style="text-align:center;padding:2rem;color:var(--ink3)">Generating ${count} questions...</div>`;
+  document.getElementById('exam-results').innerHTML='<div style="text-align:center;padding:2rem;color:var(--ink3)">Generating '+count+' questions...</div>';
   try{
-    const ctx=buildContext(fid);
-    const ans=await callAI([{role:'user',content:`Generate exactly ${count} ${type} exam questions at ${diff} difficulty based ONLY on these notes. Number each question. For MCQ include 4 options and correct answer. Include model answers.\n\nNOTES:\n${ctx}`}],
+    var ctx=buildContext(fid);
+    var ans=await callAI([{role:'user',content:'Generate exactly '+count+' '+type+' exam questions at '+diff+' difficulty based ONLY on these notes. Number each question. For MCQ include 4 options and correct answer. Include model answers.\n\nNOTES:\n'+ctx}],
       'You are an exam question generator. Create accurate questions from the provided notes only.');
-    const qs=ans.split(/\n(?=\d+[\.\)])/g).filter(q=>q.trim());
-    document.getElementById('exam-results').innerHTML=`
-      <div style="display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px">
-        <div style="font-size:13px;font-weight:600">${qs.length} questions generated</div>
-        <button class="btn sm" onclick="navigator.clipboard.writeText(document.getElementById('exam-raw').textContent).then(()=>toast('Copied!'))">Copy all</button>
-      </div>
-      <div id="exam-raw" style="display:none">${esc(ans)}</div>
-      ${qs.map((q,i)=>`<div class="result-card"><div style="display:flex;gap:8px;align-items:flex-start"><span class="q-num">${i+1}</span><p>${esc(q.replace(/^\d+[\.\)]\s*/,''))}</p></div></div>`).join('')}`;
-  }catch(e){document.getElementById('exam-results').innerHTML=`<div class="result-card" style="color:var(--red)">Error: ${esc(e.message)}</div>`;}
+    var qs=ans.split(/\n(?=\d+[\.\)])/g).filter(function(q){return q.trim();});
+    document.getElementById('exam-results').innerHTML=
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px">'+
+      '<div style="font-size:13px;font-weight:600">'+qs.length+' questions generated</div>'+
+      '<button class="btn sm" onclick="navigator.clipboard.writeText(document.getElementById(\'exam-raw\').textContent).then(function(){toast(\'Copied!\')})">Copy all</button></div>'+
+      '<div id="exam-raw" style="display:none">'+esc(ans)+'</div>'+
+      qs.map(function(q,i){return'<div class="result-card"><div style="display:flex;gap:8px;align-items:flex-start"><span class="q-num">'+(i+1)+'</span><p>'+esc(q.replace(/^\d+[\.\)]\s*/,''))+'</p></div></div>';}).join('');
+  }catch(e){document.getElementById('exam-results').innerHTML='<div class="result-card" style="color:var(--red)">Error: '+esc(e.message)+'</div>';}
   btn.disabled=false;btn.textContent='Generate questions';
 }
 
-// ── SUMMARIZE ──
 async function summarize(){
-  const topic=document.getElementById('sum-topic').value.trim();
+  var topic=document.getElementById('sum-topic').value.trim();
   if(!topic){toast('Enter a topic');return;}
   if(!notes.length){toast('Add notes first');return;}
   if(!canQuery()){toast('Daily limit reached!');return;}
-  const btn=document.getElementById('sum-btn'),fid=document.getElementById('sum-filter').value,style=document.getElementById('sum-style').value;
-  const styleMap={concise:'Write a concise 3-5 sentence summary.',detailed:'Write a detailed comprehensive summary.',bullets:'Summarize as structured bullet points.',eli5:'Explain in the simplest way for a beginner.'};
+  var btn=document.getElementById('sum-btn'),fid=document.getElementById('sum-filter').value,style=document.getElementById('sum-style').value;
+  var styleMap={concise:'Write a concise 3-5 sentence summary.',detailed:'Write a detailed comprehensive summary.',bullets:'Summarize as structured bullet points.',eli5:'Explain in the simplest way for a beginner.'};
   btn.disabled=true;btn.textContent='Summarizing...';
-  document.getElementById('sum-results').innerHTML=`<div style="text-align:center;padding:2rem;color:var(--ink3)">Summarizing "${esc(topic)}"...</div>`;
+  document.getElementById('sum-results').innerHTML='<div style="text-align:center;padding:2rem;color:var(--ink3)">Summarizing "'+esc(topic)+'"...</div>';
   try{
-    const ctx=buildContext(fid);
-    const ans=await callAI([{role:'user',content:`Based ONLY on these notes, summarize: "${topic}". ${styleMap[style]}\n\nNOTES:\n${ctx}`}],
+    var ctx=buildContext(fid);
+    var ans=await callAI([{role:'user',content:'Based ONLY on these notes, summarize: "'+topic+'". '+styleMap[style]+'\n\nNOTES:\n'+ctx}],
       'You are a study assistant. Summarize topics from student notes clearly and accurately.');
-    document.getElementById('sum-results').innerHTML=`
-      <div class="result-card" style="margin-top:14px">
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;align-items:center">
-          <h4 style="font-family:'Instrument Serif',serif;font-size:16px">${esc(topic)}</h4>
-          <button class="btn sm" onclick="navigator.clipboard.writeText(this.closest('.result-card').querySelector('p').textContent).then(()=>toast('Copied!'))">Copy</button>
-        </div>
-        <p>${esc(ans)}</p>
-      </div>`;
-  }catch(e){document.getElementById('sum-results').innerHTML=`<div class="result-card" style="color:var(--red)">Error: ${esc(e.message)}</div>`;}
+    document.getElementById('sum-results').innerHTML=
+      '<div class="result-card" style="margin-top:14px">'+
+      '<div style="display:flex;justify-content:space-between;margin-bottom:10px;align-items:center">'+
+      '<h4 style="font-family:\'Instrument Serif\',serif;font-size:16px">'+esc(topic)+'</h4>'+
+      '<button class="btn sm" onclick="navigator.clipboard.writeText(this.closest(\'.result-card\').querySelector(\'p\').textContent).then(function(){toast(\'Copied!\')})">Copy</button></div>'+
+      '<p>'+esc(ans)+'</p></div>';
+  }catch(e){document.getElementById('sum-results').innerHTML='<div class="result-card" style="color:var(--red)">Error: '+esc(e.message)+'</div>';}
   btn.disabled=false;btn.textContent='Summarize';
 }
 
-// ── COMPARE ──
 async function compare(){
-  const t1=document.getElementById('cmp-t1').value.trim(),t2=document.getElementById('cmp-t2').value.trim();
+  var t1=document.getElementById('cmp-t1').value.trim(),t2=document.getElementById('cmp-t2').value.trim();
   if(!t1||!t2){toast('Enter both topics');return;}
   if(!notes.length){toast('Add notes first');return;}
   if(!canQuery()){toast('Daily limit reached!');return;}
-  const btn=document.getElementById('cmp-btn'),fid=document.getElementById('cmp-filter').value;
+  var btn=document.getElementById('cmp-btn'),fid=document.getElementById('cmp-filter').value;
   btn.disabled=true;btn.textContent='Comparing...';
-  document.getElementById('cmp-results').innerHTML=`<div style="text-align:center;padding:2rem;color:var(--ink3)">Comparing "${esc(t1)}" vs "${esc(t2)}"...</div>`;
+  document.getElementById('cmp-results').innerHTML='<div style="text-align:center;padding:2rem;color:var(--ink3)">Comparing "'+esc(t1)+'" vs "'+esc(t2)+'"...</div>';
   try{
-    const ctx=buildContext(fid);
-    const ans=await callAI([{role:'user',content:`Based ONLY on these notes, compare "${t1}" and "${t2}". Return ONLY valid JSON (no markdown):
-{"topic1":{"name":"${t1}","definition":"...","key_points":["..."]},"topic2":{"name":"${t2}","definition":"...","key_points":["..."]},"similarities":["..."],"differences":["..."],"when_to_use":"..."}\n\nNOTES:\n${ctx}`}],
+    var ctx=buildContext(fid);
+    var ans=await callAI([{role:'user',content:'Based ONLY on these notes, compare "'+t1+'" and "'+t2+'". Return ONLY valid JSON (no markdown):\n{"topic1":{"name":"'+t1+'","definition":"...","key_points":["..."]},"topic2":{"name":"'+t2+'","definition":"...","key_points":["..."]},"similarities":["..."],"differences":["..."],"when_to_use":"..."}\n\nNOTES:\n'+ctx}],
       'You are a study assistant. Compare topics from student notes. Return JSON only.');
-    const cmp=JSON.parse(ans.replace(/```json|```/g,'').trim());
-    const list=arr=>(arr||[]).map(i=>`<li style="margin-bottom:4px;color:var(--ink2);font-size:13px">${esc(i)}</li>`).join('');
-    document.getElementById('cmp-results').innerHTML=`
-      <div style="margin-top:14px">
-        <div class="compare-grid">
-          <div class="result-card" style="border-top:3px solid var(--accent)">
-            <h4 style="color:var(--accent);margin-bottom:8px">${esc(cmp.topic1?.name||t1)}</h4>
-            <p style="margin-bottom:8px">${esc(cmp.topic1?.definition||'')}</p>
-            <div style="font-size:11px;font-weight:600;color:var(--ink3);margin-bottom:4px">KEY POINTS</div>
-            <ul style="padding-left:16px">${list(cmp.topic1?.key_points)}</ul>
-          </div>
-          <div class="result-card" style="border-top:3px solid #7c3aed">
-            <h4 style="color:#7c3aed;margin-bottom:8px">${esc(cmp.topic2?.name||t2)}</h4>
-            <p style="margin-bottom:8px">${esc(cmp.topic2?.definition||'')}</p>
-            <div style="font-size:11px;font-weight:600;color:var(--ink3);margin-bottom:4px">KEY POINTS</div>
-            <ul style="padding-left:16px">${list(cmp.topic2?.key_points)}</ul>
-          </div>
-        </div>
-        <div class="compare-grid" style="margin-top:10px">
-          <div class="result-card"><h4 style="color:var(--green);margin-bottom:6px">Similarities</h4><ul style="padding-left:16px">${list(cmp.similarities)}</ul></div>
-          <div class="result-card"><h4 style="color:var(--amber);margin-bottom:6px">Differences</h4><ul style="padding-left:16px">${list(cmp.differences)}</ul></div>
-        </div>
-        ${cmp.when_to_use?`<div class="result-card" style="margin-top:10px"><h4 style="margin-bottom:6px">When to use which?</h4><p>${esc(cmp.when_to_use)}</p></div>`:''}
-      </div>`;
-  }catch(e){document.getElementById('cmp-results').innerHTML=`<div class="result-card" style="color:var(--red)">Error: ${esc(e.message)}</div>`;}
+    var cmp=JSON.parse(ans.replace(/```json|```/g,'').trim());
+    var list=function(arr){return(arr||[]).map(function(i){return'<li style="margin-bottom:4px;color:var(--ink2);font-size:13px">'+esc(i)+'</li>';}).join('');};
+    document.getElementById('cmp-results').innerHTML=
+      '<div style="margin-top:14px">'+
+      '<div class="compare-grid">'+
+      '<div class="result-card" style="border-top:3px solid var(--accent)"><h4 style="color:var(--accent);margin-bottom:8px">'+esc(cmp.topic1&&cmp.topic1.name||t1)+'</h4><p style="margin-bottom:8px">'+esc(cmp.topic1&&cmp.topic1.definition||'')+'</p><div style="font-size:11px;font-weight:600;color:var(--ink3);margin-bottom:4px">KEY POINTS</div><ul style="padding-left:16px">'+list(cmp.topic1&&cmp.topic1.key_points)+'</ul></div>'+
+      '<div class="result-card" style="border-top:3px solid #7c3aed"><h4 style="color:#7c3aed;margin-bottom:8px">'+esc(cmp.topic2&&cmp.topic2.name||t2)+'</h4><p style="margin-bottom:8px">'+esc(cmp.topic2&&cmp.topic2.definition||'')+'</p><div style="font-size:11px;font-weight:600;color:var(--ink3);margin-bottom:4px">KEY POINTS</div><ul style="padding-left:16px">'+list(cmp.topic2&&cmp.topic2.key_points)+'</ul></div>'+
+      '</div>'+
+      '<div class="compare-grid" style="margin-top:10px">'+
+      '<div class="result-card"><h4 style="color:var(--green);margin-bottom:6px">Similarities</h4><ul style="padding-left:16px">'+list(cmp.similarities)+'</ul></div>'+
+      '<div class="result-card"><h4 style="color:var(--amber);margin-bottom:6px">Differences</h4><ul style="padding-left:16px">'+list(cmp.differences)+'</ul></div>'+
+      '</div>'+
+      (cmp.when_to_use?'<div class="result-card" style="margin-top:10px"><h4 style="margin-bottom:6px">When to use which?</h4><p>'+esc(cmp.when_to_use)+'</p></div>':'')+
+      '</div>';
+  }catch(e){document.getElementById('cmp-results').innerHTML='<div class="result-card" style="color:var(--red)">Error: '+esc(e.message)+'</div>';}
   btn.disabled=false;btn.textContent='Compare';
 }
-
-// auto-login if returning user with saved own key
-window.addEventListener('load',()=>{
-  const saved=localStorage.getItem('sr_own_key');
-  if(saved&&saved.startsWith('sk-')){isPinMode=false;sessionKey=saved;startApp();}
-});
 </script>
 </body>
 </html>
